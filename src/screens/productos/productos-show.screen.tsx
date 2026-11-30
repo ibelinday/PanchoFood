@@ -1,5 +1,6 @@
 import NutricionItem from "@/src/components/NurtricionItem";
 import ScoreBadge from "@/src/components/ScoreBabage";
+import FavoriteButton from "@/src/components/FavoriteButton";
 import { fetchProductByCode } from "@/src/services/productos.service";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
@@ -236,6 +237,12 @@ export function ProductosShowScreen() {
                             <Ionicons name="nutrition-outline" size={74} color="#ffffff" />
                         </View>
                     )}
+                    <FavoriteButton
+                        productoId={String(product?.code ?? productId)}
+                        nombre={title}
+                        size={22}
+                        style={styles.heroFavoriteButton}
+                    />
                 </View>
             </View>
 
@@ -245,10 +252,6 @@ export function ProductosShowScreen() {
                 contentContainerStyle={styles.scrollContent}
             >
                 <View style={styles.mainCard}>
-                    <Pressable style={styles.favoriteButton}>
-                        <Ionicons name="heart" size={22} color={BRAND_COLOR} />
-                    </Pressable>
-
                     <Text style={styles.brandText}>{brand.toUpperCase()}</Text>
                     <Text style={styles.titleText}>{title}</Text>
 
@@ -380,6 +383,7 @@ const styles = StyleSheet.create({
         height: 340,
         justifyContent: "flex-end",
         alignItems: "center",
+        position: "relative",
     },
     heroImage: {
         width: "82%",
@@ -410,21 +414,10 @@ const styles = StyleSheet.create({
         shadowRadius: 24,
         elevation: 5,
     },
-    favoriteButton: {
+    heroFavoriteButton: {
         position: "absolute",
-        top: -32,
-        right: 18,
-        width: 54,
-        height: 54,
-        borderRadius: 27,
-        backgroundColor: "#fff3f2",
-        justifyContent: "center",
-        alignItems: "center",
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 5 },
-        shadowOpacity: 0.1,
-        shadowRadius: 10,
-        elevation: 4,
+        top: 12,
+        right: 12,
     },
     brandText: {
         color: BRAND_COLOR,
