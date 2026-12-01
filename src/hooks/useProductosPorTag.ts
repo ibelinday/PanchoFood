@@ -4,7 +4,7 @@ import { transformSearchProductsResponse } from "../transformers/search-products
 
 export type ProductTagType = "categories" | "brands" | "labels";
 
-export function useProductosPorTag(tagType: ProductTagType, tag: string) {
+export function useProductosPorTag(tagType: ProductTagType | null, tag: string) {
     const pageSize = 20;
 
     const response = useInfiniteQuery({

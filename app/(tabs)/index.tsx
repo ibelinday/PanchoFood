@@ -25,7 +25,7 @@ export default function IndexScreen() {
                         Pancho Food
                     </Text>
                     <Text style={[styles.brandSubtitle, { color: colors.principal }]}>
-                        The art of conscius discovery.
+                        The art of conscious discovery.
                     </Text>
                 </View>
                 {/* queda cargado despues veo si le agrego */}

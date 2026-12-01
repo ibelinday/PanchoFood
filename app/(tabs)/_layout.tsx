@@ -60,6 +60,8 @@ export default function RootLayout() {
             />
             {/* La ruta dinámica de categoría no debe registrarse como pestaña fija */}
             <Tabs.Screen name="categorias/[nombre]" options={{ href: null }} />
+            <Tabs.Screen name="marcas/[nombre]" options={{ href: null }} />
+            <Tabs.Screen name="etiquetas/[nombre]" options={{ href: null }} />
         </Tabs>
     );
 }

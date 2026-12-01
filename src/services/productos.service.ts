@@ -72,7 +72,9 @@ export async function searchProductsByTag(
         "image_front_url",
         "image_url",
     ].join(",");
-    const tagValue = tag.startsWith("en:") ? tag : `en:${tag}`;
+    const tagValue = tagType === "brands" || tag.startsWith("en:")
+        ? tag
+        : `en:${tag}`;
     const params = new URLSearchParams({
         page: String(page),
         page_size: String(pageSize),
