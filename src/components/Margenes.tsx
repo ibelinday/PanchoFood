@@ -12,13 +12,15 @@ export function Margenes({ children }: Props) {
     const { colors } = useTheme();
     return (
         <View style={{ flex: 1 }}>
-            <View style={{ 
-                height: safeArea.top, 
-                backgroundColor: colors.principal }} />
+            <View style={{
+                height: safeArea.top + 6,
+                backgroundColor: colors.principal
+            }} />
             {children}
-            <View style={{ 
-                height: safeArea.bottom, 
-                backgroundColor: colors.fondo }} />
+            <View style={{
+                height: safeArea.bottom,
+                backgroundColor: colors.fondo
+            }} />
         </View>
     );
 

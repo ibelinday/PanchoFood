@@ -1,15 +1,14 @@
 import { EtiquetaLista } from "@/src/components/EtiquetaLista";
 import ListBlock from "@/src/components/ListBlock";
 import { MarcasCarousel } from "@/src/components/MarcasCarousel";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import Texto from "@/src/components/Texto";
 import { categorias } from "@/src/data/categorias";
 import { etiquetas } from "@/src/data/etiquetas";
 import { marcas } from "@/src/data/marcas";
 import { AppRoute, buildRoute, ROUTES } from "@/src/navigation/routes";
 import GridCategorias from "@/src/screens/categorias/GridCategorias";
-import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTheme } from "@/src/components/ThemeProvider";
 import "react-native-reanimated";
 
@@ -20,17 +19,19 @@ export default function IndexScreen() {
     return (
         <ScrollView contentContainerStyle={styles.container}>
             <View style={styles.hero}>
-                <View style={[styles.brandMark, { backgroundColor: colors.principal }]}>
-                    <Ionicons name="leaf-outline" size={27} color="#ffffff" />
-                </View>
+
                 <View style={styles.brandCopy}>
                     <Text style={[styles.brandTitle, { color: colors.textoPrincipal }]}>
                         Pancho Food
                     </Text>
                     <Text style={[styles.brandSubtitle, { color: colors.principal }]}>
-                        Explora y elige mejor
+                        The art of conscius discovery.
                     </Text>
                 </View>
+                {/* queda cargado despues veo si le agrego */}
+                {/* <View style={[styles.brandMark, { backgroundColor: colors.principal }]}>
+                    <Ionicons name="leaf-outline" size={27} color="#ffffff" />
+                </View> */}
             </View>
             <GridCategorias
                 title="Categorias"
@@ -38,7 +39,6 @@ export default function IndexScreen() {
                 route={ROUTES.CATEGORIA}
             />
             <MarcasCarousel
-                // title="Marcas"
                 items={marcas}
                 onPress={(id) => router.push(buildRoute(ROUTES.MARCA, { nombre: id }))}
             />
@@ -65,10 +65,6 @@ type SectionListProps = {
 const SeccionEtiquetas = ({ title, items, route }: SectionListProps) => {
     const router = useRouter();
 
-    const navToItem = (item: ListItem) => {
-        router.push(buildRoute(route, { nombre: item.id }));
-    };
-
     return (
         <ListBlock>
             <Texto contenido={title} tipo="titulo" />
@@ -77,7 +73,7 @@ const SeccionEtiquetas = ({ title, items, route }: SectionListProps) => {
                     <EtiquetaLista
                         key={item.id}
                         nombre={item.nombre}
-                        onPress={() => navToItem(item)}
+                        onPress={() => router.push(buildRoute(route, { nombre: item.id }))}
                     />
                 ))}
             </View>
@@ -91,7 +87,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         gap: 24,
         paddingTop: 24,
-        paddingBottom: 32,
+        paddingBottom: 60,
         paddingHorizontal: 30,
     },
     hero: {
@@ -113,9 +109,8 @@ const styles = StyleSheet.create({
         gap: 2,
     },
     brandTitle: {
-        fontSize: 28,
-        fontWeight: "800",
-        letterSpacing: -0.5,
+        fontSize: 35,
+        fontWeight: "bold",
     },
     brandSubtitle: {
         fontSize: 14,

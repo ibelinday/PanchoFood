@@ -11,7 +11,7 @@ export default function RootLayout() {
     const tabBarStyle = {
         ...styles.tabBar,
         backgroundColor: colors.fondo,
-        height: Platform.OS === "ios" ? 64 + insets.bottom : 64,
+        height: Platform.OS === "ios" ? 54 + insets.bottom : 54,
         paddingBottom: Platform.OS === "ios" ? Math.max(insets.bottom, 8) : 8,
         bottom: Platform.OS === "ios" ? -insets.bottom : 0,
     };

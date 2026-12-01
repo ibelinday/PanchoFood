@@ -100,8 +100,9 @@ export default function ScreenCategoria() {
         const translateY = tabBarHideProgress * (Platform.OS === "ios" ? 110 : 84);
         const tabBarAnimatedStyle = {
             ...styles.tabBarBase,
-            height: Platform.OS === "ios" ? 56 + insets.bottom : 62,
-            paddingBottom: Platform.OS === "ios" ? Math.max(insets.bottom - 2, 10) : 8,
+            backgroundColor: colors.fondo,
+            height: Platform.OS === "ios" ? 54 + insets.bottom : 54,
+            paddingBottom: Platform.OS === "ios" ? Math.max(insets.bottom, 8) : 8,
             bottom: Platform.OS === "ios" ? -insets.bottom : 0,
         };
 
@@ -117,7 +118,7 @@ export default function ScreenCategoria() {
         return () => {
             navigation.setOptions({ tabBarStyle: tabBarAnimatedStyle });
         };
-    }, [insets.bottom, navigation, tabBarHideProgress]);
+    }, [colors.fondo, insets.bottom, navigation, tabBarHideProgress]);
 
     return (
         <View style={styles.pantalla}>
@@ -125,7 +126,7 @@ export default function ScreenCategoria() {
                 options={{
                     title: nombreFormateado,
                     headerTitleStyle: { color: colors.textoPrincipal },
-                    headerShown: true,
+                    headerShown: false,
                     headerStyle: { backgroundColor: colors.principal },
                     headerLeft: () => <BackButton color="#ffffff" />
                 }}
@@ -268,14 +269,16 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
-        paddingTop: 8,
+        width: "100%",
+        paddingTop: 7,
         borderRadius: 0,
-        borderTopWidth: 0,
-        elevation: 8,
+        borderTopWidth: StyleSheet.hairlineWidth,
+        borderTopColor: "rgba(166, 81, 125, 0.2)",
+        elevation: 0,
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: -2 },
-        shadowOpacity: 0.12,
-        shadowRadius: 6,
-        backgroundColor: "#a6517d",
+        shadowOffset: { width: 0, height: -1 },
+        shadowOpacity: 0.06,
+        shadowRadius: 4,
+        backgroundColor: "#f5f2f5",
     },
 });

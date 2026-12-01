@@ -402,7 +402,7 @@ const styles = StyleSheet.create({
     },
     mainCard: {
         backgroundColor: SURFACE,
-        marginTop: -38,
+        marginTop: -10,
         marginHorizontal: 18,
         borderRadius: 34,
         paddingHorizontal: 24,
@@ -416,7 +416,7 @@ const styles = StyleSheet.create({
     },
     heroFavoriteButton: {
         position: "absolute",
-        top: 12,
+        bottom: -16,
         right: 12,
     },
     brandText: {
