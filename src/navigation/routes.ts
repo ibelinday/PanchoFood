@@ -3,7 +3,6 @@ import { Href } from "expo-router";
 export const ROUTES = {
     HOME: "/", // /(tabs)/index
     TABS_FAVS: "/favoritos",
-    TABS_CLASES: "/clases",
     ALIMENTO: "/alimento",
     FORMULARIO_PASO_1: "/formulario/paso1",
     FORMULARIO_PASO_2: "/formulario/paso2",

@@ -2,6 +2,7 @@ import Categoria from "@/src/components/Categoria";
 import ListBlock from "@/src/components/ListBlock";
 import Texto from "@/src/components/Texto";
 import { AppRoute, buildRoute } from "@/src/navigation/routes";
+import type { IconName } from "@/src/data/categorias";
 import { useRouter } from "expo-router";
 import { StyleSheet, View } from "react-native";
 
@@ -9,6 +10,7 @@ type ListItem = {
     id: string;
     nombre: string;
     color?: string;
+    icon: IconName;
 };
 
 type Props = {
@@ -33,6 +35,7 @@ export default function GridCategorias({ title, items, route }: Props) {
                         <Categoria
                             nombre={item.nombre}
                             color={item.color}
+                            icon={item.icon}
                             onPress={() => navToItem(item)}
                         />
                     </View>

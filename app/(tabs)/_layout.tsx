@@ -10,8 +10,9 @@ export default function RootLayout() {
 
     const tabBarStyle = {
         ...styles.tabBar,
-        height: Platform.OS === "ios" ? 56 + insets.bottom : 62,
-        paddingBottom: Platform.OS === "ios" ? Math.max(insets.bottom - 2, 10) : 8,
+        backgroundColor: colors.fondo,
+        height: Platform.OS === "ios" ? 64 + insets.bottom : 64,
+        paddingBottom: Platform.OS === "ios" ? Math.max(insets.bottom, 8) : 8,
         bottom: Platform.OS === "ios" ? -insets.bottom : 0,
     };
 
@@ -19,9 +20,10 @@ export default function RootLayout() {
         <Tabs
             screenOptions={{
                 headerShown: false,
-                tabBarActiveTintColor: "#ffffff",
-                tabBarInactiveTintColor: "rgba(255, 255, 255, 0.55)",
-                tabBarShowLabel: false,
+                tabBarActiveTintColor: colors.principal,
+                tabBarInactiveTintColor: "#85808a",
+                tabBarShowLabel: true,
+                tabBarLabelStyle: styles.tabBarLabel,
                 tabBarStyle,
                 sceneStyle: {
                     paddingBottom: 0,
@@ -34,10 +36,7 @@ export default function RootLayout() {
                 options={{
                     title: "Inicio",
                     tabBarIcon: ({ color, size }) => (
-                        <Feather
-                            name="home"
-                            size={24}
-                            color={color} />
+                        <Feather name="home" size={size} color={color} />
                     ),
                 }}
             />
@@ -46,25 +45,10 @@ export default function RootLayout() {
                 options={{
                     title: "Favoritos",
                     tabBarIcon: ({ color, size }) => (
-                        <Feather
-                            name="heart"
-                            size={24}
-                            color={color} />
+                        <Feather name="heart" size={size} color={color} />
                     ),
                 }}
             />
-            <Tabs.Screen
-                name="clases"
-                options={{
-                    title: "Clases",
-                    tabBarIcon: ({ color, size }) => (
-                        <Feather name="grid"
-                            size={24}
-                            color={color} />
-                    ),
-                }}
-            />
-
             {/* La ruta dinámica de categoría no debe registrarse como pestaña fija */}
         </Tabs>
     );
@@ -76,14 +60,21 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
-        paddingTop: 8,
+        width: "100%",
+        paddingTop: 7,
         borderRadius: 0,
-        borderTopWidth: 0,
-        elevation: 8,
+        borderTopWidth: StyleSheet.hairlineWidth,
+        borderTopColor: "rgba(166, 81, 125, 0.2)",
+        elevation: 0,
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: -2 },
-        shadowOpacity: 0.12,
-        shadowRadius: 6,
-        backgroundColor: "#a6517d",
+        shadowOffset: { width: 0, height: -1 },
+        shadowOpacity: 0.06,
+        shadowRadius: 4,
+        backgroundColor: "#f5f2f5",
+    },
+    tabBarLabel: {
+        fontSize: 11,
+        fontWeight: "600",
+        marginTop: 2,
     },
 });

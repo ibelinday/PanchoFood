@@ -7,15 +7,31 @@ import { etiquetas } from "@/src/data/etiquetas";
 import { marcas } from "@/src/data/marcas";
 import { AppRoute, buildRoute, ROUTES } from "@/src/navigation/routes";
 import GridCategorias from "@/src/screens/categorias/GridCategorias";
+import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { useTheme } from "@/src/components/ThemeProvider";
 import "react-native-reanimated";
 
 export default function IndexScreen() {
     const router = useRouter();
+    const { colors } = useTheme();
 
     return (
-        <ScrollView contentContainerStyle={[styles.container]}>
+        <ScrollView contentContainerStyle={styles.container}>
+            <View style={styles.hero}>
+                <View style={[styles.brandMark, { backgroundColor: colors.principal }]}>
+                    <Ionicons name="leaf-outline" size={27} color="#ffffff" />
+                </View>
+                <View style={styles.brandCopy}>
+                    <Text style={[styles.brandTitle, { color: colors.textoPrincipal }]}>
+                        Pancho Food
+                    </Text>
+                    <Text style={[styles.brandSubtitle, { color: colors.principal }]}>
+                        Explora y elige mejor
+                    </Text>
+                </View>
+            </View>
             <GridCategorias
                 title="Categorias"
                 items={categorias}
@@ -72,11 +88,38 @@ const SeccionEtiquetas = ({ title, items, route }: SectionListProps) => {
 const styles = StyleSheet.create({
     container: {
         flexDirection: "column",
-        justifyContent: "center",
         alignItems: "center",
-        gap: 20,
-        paddingVertical: 20,
+        gap: 24,
+        paddingTop: 24,
+        paddingBottom: 32,
         paddingHorizontal: 30,
+    },
+    hero: {
+        width: "100%",
+        maxWidth: 420,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 14,
+        paddingHorizontal: 8,
+    },
+    brandMark: {
+        width: 52,
+        height: 52,
+        borderRadius: 17,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    brandCopy: {
+        gap: 2,
+    },
+    brandTitle: {
+        fontSize: 28,
+        fontWeight: "800",
+        letterSpacing: -0.5,
+    },
+    brandSubtitle: {
+        fontSize: 14,
+        fontWeight: "600",
     },
     itemsContainer: {
         flexDirection: "row",
