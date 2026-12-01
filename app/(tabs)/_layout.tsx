@@ -49,7 +49,17 @@ export default function RootLayout() {
                     ),
                 }}
             />
+            <Tabs.Screen
+                name="explorar"
+                options={{
+                    title: "Explorar",
+                    tabBarIcon: ({ color, size }) => (
+                        <Feather name="grid" size={size} color={color} />
+                    ),
+                }}
+            />
             {/* La ruta dinámica de categoría no debe registrarse como pestaña fija */}
+            <Tabs.Screen name="categorias/[nombre]" options={{ href: null }} />
         </Tabs>
     );
 }

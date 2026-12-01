@@ -55,6 +55,63 @@ export async function searchProducts(
     return data as ProductSearchResponse;
 }
 
+export async function searchProductsByTag(
+    tagType: "categories" | "brands" | "labels" | null,
+    tag: string,
+    page = 1,
+    pageSize = 20,
+): Promise<ProductSearchResponse> {
+    const BASE_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "") ?? "https://world.openfoodfacts.org/api";
+    const fields = [
+        "_id",
+        "product_name",
+        "brands",
+        "code",
+        "image_front_small_url",
+        "image_small_url",
+        "image_front_url",
+        "image_url",
+    ].join(",");
+    const tagValue = tag.startsWith("en:") ? tag : `en:${tag}`;
+    const params = new URLSearchParams({
+        page: String(page),
+        page_size: String(pageSize),
+        fields,
+    });
+    if (tagType) {
+        params.set(`${tagType}_tags`, tagValue);
+    }
+
+    let response = await fetch(`${BASE_URL}/v2/search?${params.toString()}`, {
+        headers: { "User-Agent": "Mozilla/5.0" },
+    });
+
+    if (!response.ok && tagType) {
+        const fallbackParams = new URLSearchParams({
+            search_simple: "1",
+            action: "process",
+            tagtype_0: tagType,
+            tag_contains_0: "contains",
+            tag_0: tagValue,
+            page: String(page),
+            page_size: String(pageSize),
+            json: "1",
+            fields,
+        });
+        const fallbackUrl = `${BASE_URL.replace(/\/api$/, "")}/cgi/search.pl?${fallbackParams.toString()}`;
+
+        response = await fetch(fallbackUrl, {
+            headers: { "User-Agent": "Mozilla/5.0" },
+        });
+    }
+
+    if (!response.ok) {
+        throw new Error(`Error HTTP: ${response.status}`);
+    }
+
+    return await response.json() as ProductSearchResponse;
+}
+
 export async function fetchProductByCode(code: string): Promise<Product | null> {
     const BASE_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "") ?? "https://world.openfoodfacts.org/api";
     const url = `${BASE_URL}/v0/product/${encodeURIComponent(code)}.json`;
