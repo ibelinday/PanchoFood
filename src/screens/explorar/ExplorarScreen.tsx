@@ -1,4 +1,4 @@
-import { Feather } from "@expo/vector-icons";
+import { Feather, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import {
     ActivityIndicator,
@@ -149,7 +149,7 @@ export default function ExplorarScreen() {
                     onPress={() => setScannerVisible(true)}
                     style={[styles.iconButton, { backgroundColor: colors.principal }]}
                 >
-                    <Feather name="camera" size={20} color="#fff" />
+                    <MaterialCommunityIcons name="barcode-scan" size={24} color="#fff" />
                 </Pressable>
             </View>
 
@@ -290,8 +290,8 @@ export default function ExplorarScreen() {
                                     {(openSelector === "type"
                                         ? option.id === filterType
                                         : option.id === tag) && (
-                                        <Feather name="check" size={18} color={colors.principal} />
-                                    )}
+                                            <Feather name="check" size={18} color={colors.principal} />
+                                        )}
                                 </Pressable>
                             ))}
                         </ScrollView>
